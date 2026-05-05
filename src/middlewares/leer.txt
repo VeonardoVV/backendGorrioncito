@@ -1,0 +1,4 @@
+////////////////////////
+//  zip.middleware.js //
+aqui solo se verifica que si el directorio es zip o no lo es  
+pero en este caso 04/05/2026 no es necesario usarlo 

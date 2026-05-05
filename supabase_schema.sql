@@ -92,21 +92,34 @@ CREATE TABLE testimonio (
 
 
 ----- imagenes para los productos, categorias y marcas -------------------------------
+-- ─────────────────────────────────────────
+-- TABLA CATEGORIA
+-- ─────────────────────────────────────────
 CREATE TABLE categoria (
   ctgraId SERIAL PRIMARY KEY,
-  ctgraImgNombre TEXT,
-  ctgraImgNombreBucket TEXT
+  ctgraImgNombre TEXT NOT NULL,
+  ctgraImgNombreBucket TEXT,
+
+  CONSTRAINT categoria_nombre_unique UNIQUE (ctgraImgNombre)
 );
 
+-- ─────────────────────────────────────────
+-- TABLA MARCA
+-- ─────────────────────────────────────────
 CREATE TABLE marca (
   marcaId SERIAL PRIMARY KEY,
-  marcaImgNombre TEXT,
-  marcaImgNombreBucket TEXT
+  marcaImgNombre TEXT NOT NULL,
+  marcaImgNombreBucket TEXT,
+
+  CONSTRAINT marca_nombre_unique UNIQUE (marcaImgNombre)
 );
 
+-- ─────────────────────────────────────────
+-- TABLA PRODUCTO
+-- ─────────────────────────────────────────
 CREATE TABLE producto (
   prdcId SERIAL PRIMARY KEY,
-  prdcImgNombre TEXT,
+  prdcImgNombre TEXT NOT NULL,
   prdcImgNombreBucket TEXT,
   prdcPrecio NUMERIC(10,2),
 
@@ -119,10 +132,11 @@ CREATE TABLE producto (
     ON DELETE CASCADE,
 
   CONSTRAINT fk_marca
-    FOREIGN KEY (marcaId)
+    FOREIGN KEY (marcaId) 
     REFERENCES marca(marcaId)
     ON DELETE CASCADE
 );
 
-CREATE UNIQUE INDEX unique_nombre_lower
+-- UNIQUE para producto (como ya tenías)
+CREATE UNIQUE INDEX unique_producto_nombre_lower
 ON producto (LOWER(prdcImgNombre));

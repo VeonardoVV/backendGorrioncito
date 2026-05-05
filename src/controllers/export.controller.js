@@ -1,5 +1,5 @@
 const archiver = require("archiver");
-const { generarCSVs } = require("../services/export.service");
+const { generarCSVBaseDeDatos } = require("../services/export.service");
 const { exportarImagenesPorCarpeta } = require("../services/storage.service");
 
 // =========================
@@ -17,11 +17,12 @@ const exportarTodosCSV = async (req, res) => {
 
     archive.pipe(res);
 
-    const { productos, categorias, marcas } = await generarCSVs();
+    // 👇 SOLO UN CSV
+    const csv = await generarCSVBaseDeDatos();
 
-    archive.append(productos, { name: "productos.csv" });
-    archive.append(categorias, { name: "categorias.csv" });
-    archive.append(marcas, { name: "marcas.csv" });
+    archive.append(csv, {
+      name: "BaseDeDatosGorrioncito.csv"
+    });
 
     await archive.finalize();
   } catch (err) {
@@ -45,12 +46,12 @@ const exportarBaseDeDatosGorrioncito = async (req, res) => {
 
     archive.pipe(res);
 
-    // 📄 CSV
-    const { productos, categorias, marcas } = await generarCSVs();
+    // 👇 SOLO UN CSV
+    const csv = await generarCSVBaseDeDatos();
 
-    archive.append(productos, { name: "csv/productos.csv" });
-    archive.append(categorias, { name: "csv/categorias.csv" });
-    archive.append(marcas, { name: "csv/marcas.csv" });
+    archive.append(csv, {
+      name: "csv/BaseDeDatosGorrioncito.csv"
+    });
 
     // 🖼️ IMÁGENES
     await exportarImagenesPorCarpeta("producto", archive);
