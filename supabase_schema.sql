@@ -45,8 +45,8 @@ INSERT INTO usuario (
   cargoId
 )
 VALUES (
-  'Leonardo',
-  'Veliz',
+  'Admin',
+  'Admin',
   '12345678',
   'admin@gorrioncito.com',
   '$2b$10$EjemploHash1234567890abcdefg', -- bcrypt hash
@@ -76,7 +76,6 @@ CREATE TABLE navbar(
 );
 
 -- seccion 1 ---------------------------------------------------------
-
 CREATE TABLE seccion1 (
   sc1Id SERIAL PRIMARY KEY,
   sc1UsarStorage BOOLEAN, -- true = usa imagen en la pagina principal
