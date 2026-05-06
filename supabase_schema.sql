@@ -113,15 +113,13 @@ CREATE TABLE marca (
   CONSTRAINT marca_nombre_unique UNIQUE (marcaImgNombre)
 );
 
--- ─────────────────────────────────────────
--- TABLA PRODUCTO
--- ─────────────────────────────────────────
 CREATE TABLE producto (
   prdcId SERIAL PRIMARY KEY,
   prdcImgNombre TEXT NOT NULL,
   prdcImgNombreBucket TEXT,
   prdcPrecio NUMERIC(10,2),
-
+  prdcDescripcion TEXT,  -- 👈 NUEVA COLUMNA
+  prdcStock INTEGER,
   ctgraId INTEGER NOT NULL,
   marcaId INTEGER NOT NULL,
 
@@ -139,3 +137,27 @@ CREATE TABLE producto (
 -- UNIQUE para producto (como ya tenías)
 CREATE UNIQUE INDEX unique_producto_nombre_lower
 ON producto (LOWER(prdcImgNombre));
+
+CREATE TABLE ventas (
+  id_venta SERIAL PRIMARY KEY,
+  fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  nombre_completo TEXT NOT NULL,
+  dni CHAR(8) NOT NULL
+);
+
+CREATE TABLE detalle_venta (
+  id_detventa SERIAL PRIMARY KEY,
+  cantidad INTEGER NOT NULL,
+  id_producto INTEGER NOT NULL,
+  id_venta INTEGER NOT NULL,
+
+  CONSTRAINT fk_producto
+    FOREIGN KEY (id_producto)
+    REFERENCES producto(prdcId)
+    ON DELETE CASCADE,
+
+  CONSTRAINT fk_venta
+    FOREIGN KEY (id_venta)
+    REFERENCES ventas(id_venta)
+    ON DELETE CASCADE
+);
